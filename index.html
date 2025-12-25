@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conservation of Mass - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e1b4b;
+            --accent: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth;
+            font-size: 1.15rem; 
+            color: #1e293b;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        sub { 
+            font-size: 0.75em; 
+            line-height: 0; 
+            position: relative; 
+            bottom: -0.15em; 
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            padding: 3rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 4rem;
+        }
+
+        .interactive-input {
+            border-bottom: 3px solid var(--accent);
+            background: transparent;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .interactive-input:focus {
+            background: rgba(99, 102, 241, 0.05);
+            border-color: #4338ca;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        .gas-particle { animation: float 2.5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Hero Header -->
+    <header class="bg-indigo-950 text-white pt-20 pb-32 px-6 shadow-2xl relative overflow-hidden text-center">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h1 class="text-6xl font-extrabold tracking-tight mb-6">Conservation of Mass</h1>
+            <p class="text-2xl opacity-80 max-w-3xl mx-auto leading-relaxed">
+                Matter cannot be created nor destroyed, but changed from one form to another.
+            </p>
+        </div>
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 -mt-16 relative z-20">
+
+        <!-- Law of Conservation -->
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8">Law of Conservation of Matter</h2>
+            <div class="bg-slate-900 text-indigo-300 p-10 rounded-3xl mb-12 shadow-inner">
+                <p class="text-3xl italic leading-relaxed text-center">
+                    "Matter cannot be created nor destroyed but changed from one form to another."
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center justify-center p-10 bg-slate-50 rounded-3xl border border-dashed border-slate-300 mb-8 text-center">
+                <h3 class="font-bold text-indigo-700 uppercase tracking-widest text-sm mb-10">Methane Combustion: Atomic Symmetry</h3>
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-4 py-1 bg-indigo-600 text-white rounded-full font-bold">CH<sub>4</sub></span>
+                            <span class="font-bold text-slate-400">+</span>
+                            <span class="px-4 py-1 bg-indigo-600 text-white rounded-full font-bold">2O<sub>2</sub></span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-700"></div> 
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div> 
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div> 
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div> 
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div> 
+                            <div class="w-1 h-1"></div> 
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                        </div>
+                        <p class="text-sm mt-3 font-bold text-indigo-600 uppercase tracking-tighter">9 Atoms Entering</p>
+                    </div>
+
+                    <span class="text-6xl font-bold text-slate-200">→</span>
+
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-4 py-1 bg-emerald-600 text-white rounded-full font-bold">CO<sub>2</sub></span>
+                            <span class="font-bold text-slate-400">+</span>
+                            <span class="px-4 py-1 bg-emerald-600 text-white rounded-full font-bold">2H<sub>2</sub>O</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-700"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-red-600"></div>
+                        </div>
+                        <p class="text-sm mt-3 font-bold text-emerald-600 uppercase tracking-tighter">9 Atoms Remaining</p>
+                    </div>
+                </div>
+                <p class="mt-10 text-xl text-slate-600 max-w-2xl leading-relaxed">
+                    Mass is conserved because the number of atoms of each element in the products is <strong>identical</strong> to those in the reactants. 
+                </p>
+            </div>
+        </section>
+
+        <!-- Apparent Mass Changes -->
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-10 border-b pb-4">Apparent Mass Changes</h2>
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Case: Increase -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 text-orange-600 mb-4">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                        <h3 class="text-2xl font-bold">1. Increase in Mass</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-inner flex flex-col items-center">
+                        <svg width="240" height="180" viewBox="0 0 200 150">
+                            <path d="M60 110 L140 110 L155 50 L45 50 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+                            <rect x="70" y="95" width="60" height="6" fill="#94a3b8" rx="2" class="float-anim"/>
+                            <circle cx="20" cy="40" r="5" fill="#ef4444" class="gas-particle" style="animation-delay: 0.5s;"/>
+                            <circle cx="180" cy="20" r="5" fill="#ef4444" class="gas-particle" style="animation-delay: 1.2s;"/>
+                            <path d="M30 45 Q 45 45 55 55" stroke="#ef4444" fill="none" stroke-width="2" stroke-dasharray="4"/>
+                            <path d="M170 30 Q 155 35 145 50" stroke="#ef4444" fill="none" stroke-width="2" stroke-dasharray="4"/>
+                            <text x="100" y="140" text-anchor="middle" class="text-[9px] font-black fill-slate-400 uppercase tracking-tighter">Oxygen enters from air</text>
+                        </svg>
+                    </div>
+                    <div class="bg-orange-50 p-8 rounded-2xl border border-orange-100">
+                        <h4 class="font-bold text-orange-800 mb-3 text-xl uppercase tracking-tight">Burning Magnesium</h4>
+                        <p class="text-lg leading-relaxed mb-6">When magnesium burns in a crucible, it reacts with oxygen from the air. The product (white powder) is heavier than the ribbon because oxygen atoms are added.</p>
+                        <div class="bg-white p-4 rounded-xl text-center font-mono font-bold text-orange-700 shadow-sm border border-orange-200">
+                            2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case: Decrease -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 text-blue-600 mb-4">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                        <h3 class="text-2xl font-bold">2. Decrease in Mass</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-inner flex flex-col items-center">
+                        <svg width="240" height="180" viewBox="0 0 200 150">
+                            <path d="M90 30 L110 30 L110 60 L165 125 L35 125 L90 60 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                            <path d="M45 110 L155 110 L165 125 L35 125 Z" fill="#bae6fd" opacity="0.6"/>
+                            <circle cx="100" cy="40" r="4" fill="#3b82f6" class="gas-particle" style="animation-delay: 0s;"/>
+                            <circle cx="105" cy="15" r="4" fill="#3b82f6" class="gas-particle" style="animation-delay: 0.8s;"/>
+                            <path d="M100 80 L100 25" stroke="#3b82f6" fill="none" stroke-width="2" stroke-dasharray="4"/>
+                            <text x="100" y="145" text-anchor="middle" class="text-[9px] font-black fill-slate-400 uppercase tracking-tighter">Gas escapes</text>
+                        </svg>
+                    </div>
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-3 text-xl uppercase tracking-tight">Zinc + Acid</h4>
+                        <p class="text-lg leading-relaxed mb-6">In an open conical flask, hydrogen gas bubbles out and escapes into the room. Since mass is physically leaving the container, the reading on the balance drops.</p>
+                        <div class="bg-white p-4 rounded-xl text-center font-mono font-bold text-blue-700 shadow-sm border border-blue-200">
+                            Zn + H<sub>2</sub>SO<sub>4</sub> → ZnSO<sub>4</sub> + H<sub>2</sub>(↑)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Measurement & Uncertainty Content -->
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-8 flex items-center gap-4">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.21 15.89A10 10 0 1 1 8 2.83M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                Measurement & Uncertainty
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 underline decoration-indigo-300 uppercase tracking-tighter">Scale Resolution</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-base">Resolution is the smallest measurement change a device can detect. For a balance showing two decimal places:</p>
+                    <div class="bg-slate-950 text-indigo-400 p-6 rounded-2xl mb-4 font-mono text-center">
+                        <p class="text-4xl font-bold">20.25 g</p>
+                    </div>
+                    <p class="font-bold text-indigo-950 text-center">Resolution: ± 0.01 g</p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 underline decoration-indigo-300 uppercase tracking-tighter">Estimating Uncertainty</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-base">Uncertainty is often calculated as half of the resolution or half of the range in repeated experiments.</p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="font-medium text-slate-500 uppercase text-xs tracking-widest">Resolution</span>
+                            <span class="font-bold text-indigo-600">0.01 g</span>
+                        </div>
+                        <div class="flex justify-between bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="font-medium text-slate-500 uppercase text-xs tracking-widest">Uncertainty</span>
+                            <span class="font-bold text-emerald-600">± 0.005 g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculation Workbench -->
+        <section class="section-card">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10">Task: Interactive Workbench</h2>
+            <div class="space-y-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-10 bg-slate-50 rounded-[2.5rem] border-2 border-indigo-50 shadow-inner">
+                        <h3 class="text-xl font-bold mb-6 text-indigo-900">Task A: Determining Gas Loss</h3>
+                        <p class="mb-8 text-slate-600 leading-relaxed text-sm italic">30g Zinc + 70g Acid → 89.50g Solution + ?g Hydrogen</p>
+                        <div class="flex items-center gap-6 bg-white p-6 rounded-2xl shadow-sm">
+                            <input type="number" step="0.01" oninput="validate('zinc', this.value, 10.50)" class="interactive-input w-32 p-2 text-3xl" placeholder="0.00">
+                            <span class="text-2xl font-bold text-slate-300">g</span>
+                            <div id="zinc-fb" class="ml-auto font-black text-2xl uppercase tracking-tighter"></div>
+                        </div>
+                    </div>
+                    <div class="p-10 bg-slate-50 rounded-[2.5rem] border-2 border-indigo-50 shadow-inner">
+                        <h3 class="text-xl font-bold mb-6 text-indigo-900">Task B: Determining Reactant</h3>
+                        <p class="mb-8 text-slate-600 leading-relaxed text-sm italic">56g Lithium + ?g Oxygen → 120g Lithium Oxide</p>
+                        <div class="flex items-center gap-6 bg-white p-6 rounded-2xl shadow-sm">
+                            <input type="number" oninput="validate('li', this.value, 64)" class="interactive-input w-32 p-2 text-3xl" placeholder="0">
+                            <span class="text-2xl font-bold text-slate-300">g</span>
+                            <div id="li-fb" class="ml-auto font-black text-2xl uppercase tracking-tighter"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10 bg-indigo-50 rounded-[2.5rem] border-2 border-indigo-100 shadow-inner">
+                    <h3 class="text-2xl font-bold mb-10 text-indigo-900 text-center uppercase tracking-widest">Task C: Equation Balancing</h3>
+                    <div class="flex flex-wrap items-center justify-center gap-6 bg-white p-12 rounded-[3rem] shadow-sm border border-slate-100">
+                        <input type="number" id="bal1" oninput="checkBalancing()" class="w-20 p-2 text-center border-b-4 border-indigo-400 font-bold text-3xl outline-none" placeholder="?">
+                        <span class="text-3xl font-bold">Al + </span>
+                        <input type="number" id="bal2" oninput="checkBalancing()" class="w-20 p-2 text-center border-b-4 border-indigo-400 font-bold text-3xl outline-none" placeholder="?">
+                        <span class="text-3xl font-bold text-slate-800">Cl<sub>2</sub> → </span>
+                        <input type="number" id="bal3" oninput="checkBalancing()" class="w-20 p-2 text-center border-b-4 border-indigo-400 font-bold text-3xl outline-none" placeholder="?">
+                        <span class="text-3xl font-bold">AlCl<sub>3</sub></span>
+                    </div>
+                    <div id="bal-fb" class="mt-10 text-center font-black text-3xl h-12"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relative Formula Mass Section -->
+        <section class="section-card">
+            <h2 class="text-4xl font-extrabold text-indigo-700 mb-10 italic text-center text-uppercase">Relative Formula Mass (M<sub>r</sub>)</h2>
+            
+            <div class="bg-indigo-600 text-white p-10 rounded-3xl mb-12 shadow-xl border-l-8 border-indigo-400">
+                <h3 class="text-sm font-black uppercase tracking-widest mb-3 opacity-80">Definition</h3>
+                <p class="text-2xl font-bold leading-tight">
+                    The relative formula mass (M<sub>r</sub>) of a compound is the sum of the relative atomic masses (A<sub>r</sub>) of all the atoms in the chemical formula.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div class="space-y-12">
+                    <div class="bg-white p-8 rounded-3xl border-l-8 border-indigo-600 shadow-md">
+                        <h4 class="font-bold text-indigo-600 text-2xl mb-6 uppercase tracking-tight">Example 1: CaCO<sub>3</sub></h4>
+                        <ul class="space-y-4 text-xl font-medium text-slate-600">
+                            <li>Calcium: 1 atom × 40 = 40</li>
+                            <li>Carbon: 1 atom × 12 = 12</li>
+                            <li>Oxygen: 3 atoms × 16 = 48</li>
+                            <li class="pt-6 border-t-2 border-indigo-50 text-3xl font-black text-indigo-950">Final M<sub>r</sub> = 100</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl border-l-8 border-indigo-600 shadow-md">
+                        <h4 class="font-bold text-indigo-600 text-2xl mb-6 uppercase tracking-tight">Example 2: Al(OH)<sub>3</sub></h4>
+                        <ul class="space-y-4 text-xl font-medium text-slate-600">
+                            <li>Al: 1 atom × 27 = 27</li>
+                            <li>O: (1 × 3) atoms × 16 = 48</li>
+                            <li>H: (1 × 3) atoms × 1 = 3</li>
+                            <li class="pt-6 border-t-2 border-indigo-50 text-3xl font-black text-indigo-950">Final M<sub>r</sub> = 78</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Mr Interactive List -->
+                <div class="bg-slate-900 p-12 rounded-[3rem] shadow-2xl border-4 border-indigo-800">
+                    <h3 class="text-2xl font-bold text-indigo-400 mb-12 uppercase tracking-widest text-center">M<sub>r</sub> Mastery Bench</h3>
+                    <div class="space-y-10" id="mr-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section class="section-card border-t-8 border-indigo-500">
+            <h2 class="text-4xl font-extrabold text-indigo-950 mb-12 text-center uppercase tracking-widest">Progress Check</h2>
+            <div class="space-y-8">
+                <!-- Q1 -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <p class="font-bold text-xl mb-4">Question 1: What is the law of conservation of matter?</p>
+                    <textarea id="checkQ1" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none min-h-[100px] text-base" placeholder="Type your answer here..."></textarea>
+                    <div id="q1-fb" class="mt-4 font-bold text-sm"></div>
+                </div>
+                
+                <!-- Q2 -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <p class="font-bold text-xl mb-4">Question 2: When a piece of wood is burnt, will the ashes be lighter or heavier than the wood? Why?</p>
+                    <textarea id="checkQ2" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none min-h-[100px] text-base" placeholder="Explain your answer..."></textarea>
+                    <div id="q2-fb" class="mt-4 font-bold text-sm"></div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <p class="font-bold text-xl mb-4">Question 3: What is relative formula mass?</p>
+                    <textarea id="checkQ3" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none min-h-[100px] text-base" placeholder="Definition..."></textarea>
+                    <div id="q3-fb" class="mt-4 font-bold text-sm"></div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <p class="font-bold text-xl mb-4">Question 4: Calculate the relative formula mass of CuSO<sub>4</sub> (Cu = 63.5, S=32, O=16)</p>
+                    <div class="flex items-center gap-4">
+                        <input type="number" id="checkQ4" step="0.1" class="interactive-input w-40 p-2 text-2xl" placeholder="Total">
+                        <div id="q4-fb" class="font-bold text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                    <p class="font-bold text-xl mb-4">Question 5: Calculate the relative formula mass of Ba(NO<sub>3</sub>)<sub>2</sub> (Ba = 137, N=14, O=16)</p>
+                    <div class="flex items-center gap-4">
+                        <input type="number" id="checkQ5" class="interactive-input w-40 p-2 text-2xl" placeholder="Total">
+                        <div id="q5-fb" class="font-bold text-sm"></div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-10">
+                    <button onclick="markProgressCheck()" class="bg-indigo-600 text-white px-12 py-4 rounded-full font-black text-xl hover:bg-indigo-700 shadow-xl transition-all active:scale-95 uppercase tracking-widest">
+                        Submit & Mark All
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const mrItems = [
+            { f: 'NaOH', t: 40, ar: 'Na:23, O:16, H:1' },
+            { f: 'H2O2', t: 34, ar: 'H:1, O:16' },
+            { f: 'PbBr2', t: 367, ar: 'Pb:207, Br:80' },
+            { f: 'Ca(NO3)2', t: 164, ar: 'Ca:40, N:14, O:16' }
+        ];
+
+        window.onload = () => { renderMr(); };
+
+        function formatChem(str) { return str.replace(/(\d+)/g, '<sub>$1</sub>'); }
+
+        function renderMr() {
+            document.getElementById('mr-list').innerHTML = mrItems.map((item, i) => `
+                <div class="flex flex-col gap-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-white uppercase tracking-tighter">${formatChem(item.f)}</span>
+                        <input type="number" oninput="checkMrFeedback(${i}, this.value)" class="interactive-input w-28 text-white text-3xl p-1 border-indigo-500" placeholder="?">
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] font-black text-indigo-300 uppercase tracking-widest">
+                        <span>${item.ar}</span>
+                        <span id="mr-fb-${i}" class="h-4"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function validate(id, val, target) {
+            const fb = document.getElementById(`${id}-fb`);
+            if (!val) { fb.textContent = ''; return; }
+            const isCorrect = parseFloat(val) === target;
+            fb.textContent = isCorrect ? 'Valid' : 'Check';
+            fb.className = isCorrect ? 'ml-auto font-black text-2xl text-emerald-500' : 'ml-auto font-black text-2xl text-red-500';
+        }
+
+        function checkMrFeedback(idx, val) {
+            const fb = document.getElementById(`mr-fb-${idx}`);
+            if (!val) { fb.textContent = ''; return; }
+            const isCorrect = parseInt(val) === mrItems[idx].t;
+            fb.textContent = isCorrect ? '✓ Verified' : 'X Error';
+            fb.className = isCorrect ? 'font-black text-emerald-400' : 'font-black text-red-400';
+        }
+
+        function checkBalancing() {
+            const b1 = document.getElementById('bal1').value;
+            const b2 = document.getElementById('bal2').value;
+            const b3 = document.getElementById('bal3').value;
+            const fb = document.getElementById('bal-fb');
+            if (b1 == '2' && b2 == '3' && b3 == '2') {
+                fb.textContent = 'Correct';
+                fb.className = 'mt-10 text-center font-black text-3xl text-emerald-500 tracking-tighter uppercase';
+            } else {
+                fb.textContent = (b1 && b2 && b3) ? 'Try Again' : '';
+                fb.className = 'mt-10 text-center font-black text-3xl text-red-500 tracking-tighter uppercase';
+            }
+        }
+
+        function markProgressCheck() {
+            // Q1 Mark (Matter, Created, Destroyed)
+            const q1Text = document.getElementById('checkQ1').value.toLowerCase();
+            const q1Fb = document.getElementById('q1-fb');
+            if (q1Text.includes('created') && q1Text.includes('destroyed')) {
+                q1Fb.textContent = '✓ Correct! Matter cannot be created or destroyed.';
+                q1Fb.className = 'mt-4 font-bold text-emerald-600';
+            } else {
+                q1Fb.textContent = 'X Try again. Mention "created" and "destroyed".';
+                q1Fb.className = 'mt-4 font-bold text-red-500';
+            }
+
+            // Q2 Mark (Heavier, Oxygen, React)
+            const q2Text = document.getElementById('checkQ2').value.toLowerCase();
+            const q2Fb = document.getElementById('q2-fb');
+            if (q2Text.includes('heavier') && q2Text.includes('oxygen') && (q2Text.includes('react') || q2Text.includes('add'))) {
+                q2Fb.textContent = '✓ Correct! The ashes will be heavier because oxygen from the air reacts with the wood.';
+                q2Fb.className = 'mt-4 font-bold text-emerald-600';
+            } else {
+                q2Fb.textContent = 'X Focus on why the mass increases: mention "heavier" and "oxygen reacting with the wood".';
+                q2Fb.className = 'mt-4 font-bold text-red-500';
+            }
+
+            // Q3 Mark (Sum or Total, Atomic Mass)
+            const q3Text = document.getElementById('checkQ3').value.toLowerCase();
+            const q3Fb = document.getElementById('q3-fb');
+            const hasTotalOrSum = q3Text.includes('sum') || q3Text.includes('total');
+            const hasAtomicMass = q3Text.includes('atomic') || q3Text.includes('ar');
+            
+            if (hasTotalOrSum && hasAtomicMass) {
+                q3Fb.textContent = '✓ Correct! It is the sum or total of the relative atomic masses.';
+                q3Fb.className = 'mt-4 font-bold text-emerald-600';
+            } else {
+                q3Fb.textContent = 'X Try again. Mention it is the "sum" or "total" of atomic masses.';
+                q3Fb.className = 'mt-4 font-bold text-red-500';
+            }
+
+            // Q4 Mark (159.5)
+            const q4Val = parseFloat(document.getElementById('checkQ4').value);
+            const q4Fb = document.getElementById('q4-fb');
+            if (q4Val === 159.5) {
+                q4Fb.textContent = '✓ Correct (159.5)';
+                q4Fb.className = 'font-bold text-emerald-600';
+            } else {
+                q4Fb.textContent = 'X Recalculate: 63.5 + 32 + (16*4)';
+                q4Fb.className = 'font-bold text-red-500';
+            }
+
+            // Q5 Mark (261)
+            const q5Val = parseInt(document.getElementById('checkQ5').value);
+            const q5Fb = document.getElementById('q5-fb');
+            if (q5Val === 261) {
+                q5Fb.textContent = '✓ Correct (261)';
+                q5Fb.className = 'font-bold text-emerald-600';
+            } else {
+                q5Fb.textContent = 'X Recalculate: 137 + 2*(14 + 16*3)';
+                q5Fb.className = 'font-bold text-red-500';
+            }
+        }
+    </script>
+</body>
+</html>
